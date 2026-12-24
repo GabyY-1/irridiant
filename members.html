@@ -30,6 +30,7 @@
     .page-heading h1 { margin: 0; color: #F0F6FC; font-size: clamp(38px, 5vw, 58px); letter-spacing: -1.8px; line-height: 1.05; }
     .members-section { min-height: 560px; padding: 54px 7% 100px; background: #1D1D1D; }
     .members-grid { width: min(100%, 1440px); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-content: center; gap: 34px; }
+    .gaby-card { grid-column: 1 / -1; justify-self: center; width: min(100%, 220px); }
     .member-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transform-origin: center bottom; -webkit-tap-highlight-color: transparent; }
     .member-photo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #454545 0%, #303030 48%, #202020 100%); border: 1px solid #454545; transition: filter 220ms ease, border-color 220ms ease; }
     .member-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.32)); }
@@ -105,7 +106,7 @@
           <span class="member-photo"><img src="assets/members/baa.webp" alt="Photo de Bää"></span>
           <span class="member-info"><span class="member-name">Bää</span><span class="member-role">MEMBRE</span></span>
         </button>
-        <button class="member-card" type="button" aria-label="Animation de présentation de GabyY">
+        <button class="member-card gaby-card" type="button" aria-label="Animation de présentation de GabyY">
           <span class="member-photo"><img src="assets/members/gabyy.png" alt="Photo de GabyY"></span>
           <span class="member-info"><span class="member-name">GabyY<br><span class="member-role">/gh0st_thegh0st</span></span><span class="member-role">Mi-Membre</span></span>
         </button>
