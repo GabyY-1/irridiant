@@ -240,7 +240,8 @@
       if (!brand) return;
       let clicks = 0;
       let resetTimer;
-      const isHome = /\\/(?:en\\/)?(?:index\\.html)?$/.test(window.location.pathname);
+      const path = window.location.pathname;
+      const isHome = path.endsWith("/") || path.endsWith("/index.html");
       if (!isHome) return;
 
       function launchSecret() {
