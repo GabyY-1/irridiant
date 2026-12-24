@@ -44,6 +44,20 @@
       color: #F0F6FC; font-size: 19px; font-weight: 750;
       letter-spacing: 1.4px; text-decoration: none;
     }
+    .nav-home {
+      position: relative; display: inline-flex; align-items: center;
+      height: 38px; color: #BDBDBD; font-size: 13px;
+      font-weight: 600; text-decoration: none;
+      transition: color 180ms ease;
+    }
+    .nav-home::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1px; background: #F0F6FC;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 260ms ease;
+    }
+    .nav-home:hover, .nav-home:focus-visible { color: #F0F6FC; outline: none; }
+    .nav-home:hover::after, .nav-home:focus-visible::after { transform: scaleX(1); }
     .language-switch {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 42px; height: 38px; padding: 0 10px;
@@ -126,10 +140,11 @@
 <body>
   <nav class="navbar" aria-label="Navigation principale">
     <a class="brand" href="./">IRRIDIANT</a>
+    <a class="nav-home" href="#accueil">Accueil</a>
     <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
   </nav>
   <main>
-    <section class="hero">
+    <section class="hero" id="accueil">
       <div class="hero-content"><h1>Team E-Sport<br>IRRIDIANT</h1></div>
       <img class="hero-logo" src="assets/b-logo-transparent.png" alt="Symbole IRRIDIANT">
     </section>
