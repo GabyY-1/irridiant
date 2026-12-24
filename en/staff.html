@@ -29,6 +29,9 @@
     .page-heading { padding: 76px 7% 48px; text-align: center; background: #171717; }
     .page-heading h1 { margin: 0; color: #F0F6FC; font-size: clamp(38px, 5vw, 58px); letter-spacing: -1.8px; line-height: 1.05; }
     .members-section { min-height: 560px; padding: 54px 7% 100px; background: #1D1D1D; }
+    .staff-group { width: min(100%, 1440px); margin: 0 auto 76px; }
+    .staff-group:last-child { margin-bottom: 0; }
+    .staff-group-title { margin: 0 0 34px; padding-bottom: 15px; border-bottom: 1px solid #454545; color: #F0F6FC; font-size: 23px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .members-grid { width: min(100%, 1440px); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-content: center; gap: 34px; }
     .member-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transform-origin: center bottom; -webkit-tap-highlight-color: transparent; }
     .member-photo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #454545 0%, #303030 48%, #202020 100%); border: 1px solid #454545; transition: filter 220ms ease, border-color 220ms ease; }
@@ -51,6 +54,8 @@
       .page-heading { padding: 62px 7% 38px; }
       .members-section { padding: 38px 7% 72px; }
       .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+      .staff-group { margin-bottom: 58px; }
+      .staff-group-title { margin-bottom: 25px; font-size: 19px; }
       .member-name { font-size: 16px; }
       .member-role { font-size: 8px; letter-spacing: .1em; }
     }
@@ -75,8 +80,62 @@
   </nav>
   <main>
     <header class="page-heading"><h1>Staff</h1></header>
-    <section class="members-section" aria-label="Team staff">
-      <div class="members-grid"></div>
+    <section class="members-section" aria-label="Staff team">
+      <section class="staff-group" aria-label="FOUNDER">
+        <h2 class="staff-group-title">FOUNDER</h2>
+        <div class="members-grid">
+        <button class="member-card" type="button" aria-label="FOUNDER 1">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">FOUNDER</span></span>
+        </button>
+        </div>
+      </section>
+      <section class="staff-group" aria-label="MODERATORS">
+        <h2 class="staff-group-title">MODERATORS</h2>
+        <div class="members-grid">
+        <button class="member-card" type="button" aria-label="MODERATOR 1">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">MODERATOR</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="MODERATOR 2">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">MODERATOR</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="MODERATOR 3">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">MODERATOR</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="MODERATOR 4">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">MODERATOR</span></span>
+        </button>
+        </div>
+      </section>
+      <section class="staff-group" aria-label="DEVELOPERS">
+        <h2 class="staff-group-title">DEVELOPERS</h2>
+        <div class="members-grid">
+        <button class="member-card" type="button" aria-label="DEVELOPER 1">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">DEVELOPER</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="DEVELOPER 2">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">DEVELOPER</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="DEVELOPER 3">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">DEVELOPER</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="DEVELOPER 4">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">DEVELOPER</span></span>
+        </button>
+        <button class="member-card" type="button" aria-label="DEVELOPER 5">
+          <span class="member-photo"><span class="photo-placeholder">PHOTO</span></span>
+          <span class="member-info"><span class="member-name">Username</span><span class="member-role">DEVELOPER</span></span>
+        </button>
+        </div>
+      </section>
     </section>
   </main>
   <script>
