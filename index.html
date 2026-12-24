@@ -88,17 +88,21 @@
       display: block; flex: 0 1 350px; width: min(34vw, 350px);
       height: auto; object-fit: contain;
     }
+    .nav-actions {
+      display: flex; align-items: center; gap: 14px;
+    }
     .discord-button {
       display: inline-flex; align-items: center; justify-content: center;
-      gap: 12px; margin-top: 30px; padding: 14px 20px;
+      gap: 9px; padding: 10px 14px;
       background: #F0F0F0; color: #171717; border: 1px solid #F0F0F0;
-      border-radius: 5px; font-size: 14px; font-weight: 700;
-      text-decoration: none; transition: background 180ms ease, transform 180ms ease;
+      border-radius: 5px; font-size: 12px; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+      transition: background 180ms ease, transform 180ms ease;
     }
     .discord-button:hover, .discord-button:focus-visible {
       background: #D8D8D8; transform: translateY(-2px); outline: none;
     }
-    .discord-button img { display: block; width: 21px; height: 21px; object-fit: contain; }
+    .discord-button img { display: block; width: 18px; height: 18px; object-fit: contain; }
     .categories { width: 100%; margin: 0; padding: 0; }
     .category {
       width: 100%; margin: 0;
@@ -131,6 +135,9 @@
     }
     @media (max-width: 700px) {
       .navbar { height: 64px; padding: 0 5%; }
+      .nav-actions { gap: 8px; }
+      .discord-button { gap: 6px; padding: 8px 9px; font-size: 10px; }
+      .discord-button img { width: 16px; height: 16px; }
       .hero {
         min-height: calc(100vh - 64px);
         min-height: calc(100svh - 64px);
@@ -153,17 +160,17 @@
   <nav class="navbar" aria-label="Navigation principale">
     <a class="brand" href="./">IRRIDIANT</a>
     <a class="nav-home" href="#accueil">Accueil</a>
-    <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
+    <div class="nav-actions">
+      <a class="discord-button" href="https://discord.gg/h9pw6yvYAj" target="_blank" rel="noopener noreferrer">
+        <img src="assets/discord-sombre.svg" alt="" aria-hidden="true">
+        <span>Rejoindre le serveur Discord</span>
+      </a>
+      <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
+    </div>
   </nav>
   <main>
     <section class="hero" id="accueil">
-      <div class="hero-content">
-        <h1>Team E-Sport<br>IRRIDIANT</h1>
-        <a class="discord-button" href="https://discord.gg/h9pw6yvYAj" target="_blank" rel="noopener noreferrer">
-          <img src="assets/discord-sombre.svg" alt="" aria-hidden="true">
-          <span>Rejoindre le serveur Discord</span>
-        </a>
-      </div>
+      <div class="hero-content"><h1>Team E-Sport<br>IRRIDIANT</h1></div>
       <img class="hero-logo" src="assets/b-logo-transparent.png" alt="Symbole IRRIDIANT">
     </section>
     <section class="categories" aria-label="Présentation de l'équipe">
