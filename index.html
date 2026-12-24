@@ -68,21 +68,29 @@
       text-decoration: none;
     }
 
-    .language-select {
-      min-width: 112px;
-      padding: 9px 32px 9px 12px;
+    .language-switch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 38px;
+      padding: 0 10px;
       border: 1px solid #30363D;
-      border-radius: 7px;
+      border-radius: 6px;
       background: #161B22;
       color: #F0F6FC;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      outline: none;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background 160ms ease, border-color 160ms ease;
     }
 
-    .language-select:focus-visible {
+    .language-switch:hover,
+    .language-switch:focus-visible {
       border-color: #718DB5;
+      background: #212936;
+      outline: none;
     }
 
     .hero {
@@ -158,10 +166,7 @@
 <body>
   <nav class="navbar" aria-label="Navigation principale">
     <a class="brand" href="./">IRRIDIANT</a>
-    <select class="language-select" aria-label="Choisir la langue" onchange="if (this.value) window.location.href = this.value">
-      <option value="./" selected>Français</option>
-      <option value="en/">English</option>
-    </select>
+    <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
   </nav>
 
   <main>
