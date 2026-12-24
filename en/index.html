@@ -88,6 +88,17 @@
       display: block; flex: 0 1 350px; width: min(34vw, 350px);
       height: auto; object-fit: contain;
     }
+    .discord-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 12px; margin-top: 30px; padding: 14px 20px;
+      background: #F0F0F0; color: #171717; border: 1px solid #F0F0F0;
+      border-radius: 5px; font-size: 14px; font-weight: 700;
+      text-decoration: none; transition: background 180ms ease, transform 180ms ease;
+    }
+    .discord-button:hover, .discord-button:focus-visible {
+      background: #D8D8D8; transform: translateY(-2px); outline: none;
+    }
+    .discord-button img { display: block; width: 21px; height: 21px; object-fit: contain; }
     .categories { width: 100%; margin: 0; padding: 0; }
     .category {
       width: 100%; margin: 0;
@@ -146,7 +157,13 @@
   </nav>
   <main>
     <section class="hero" id="accueil">
-      <div class="hero-content"><h1>Esports Team<br>IRRIDIANT</h1></div>
+      <div class="hero-content">
+        <h1>Esports Team<br>IRRIDIANT</h1>
+        <a class="discord-button" href="https://discord.gg/h9pw6yvYAj" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/discord-sombre.svg" alt="" aria-hidden="true">
+          <span>Join the Discord server</span>
+        </a>
+      </div>
       <img class="hero-logo" src="../assets/b-logo-transparent.png" alt="IRRIDIANT symbol">
     </section>
     <section class="categories" aria-label="Team information">
