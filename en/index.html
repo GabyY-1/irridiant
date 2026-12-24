@@ -236,8 +236,12 @@
 
   <script>
     (() => {
-      const brand = document.querySelector(".brand");
+      const brand = document.querySelector(".hero-logo");
       if (!brand) return;
+      brand.style.cursor = "pointer";
+      brand.setAttribute("tabindex", "0");
+      brand.setAttribute("role", "button");
+      brand.setAttribute("aria-label", "IRRIDIANT secret animation");
       let clicks = 0;
       let resetTimer;
       const path = window.location.pathname;
