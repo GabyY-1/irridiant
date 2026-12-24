@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>IRRIDIANT | Esports Team</title>
-  <meta name="description" content="Site officiel de IRRIDIANT.">
+  <meta name="description" content="IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.">
   <meta name="application-name" content="IRRIDIANT">
   <meta name="author" content="IRRIDIANT">
   <meta name="publisher" content="IRRIDIANT">
@@ -24,7 +24,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IRRIDIANT">
   <meta property="og:title" content="IRRIDIANT | Esports Team">
-  <meta property="og:description" content="Site officiel de IRRIDIANT.">
+  <meta property="og:description" content="IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image" content="assets/b-logo-transparent.png">
   <meta property="og:image:alt" content="Symbole IRRIDIANT">
@@ -32,7 +32,7 @@
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="IRRIDIANT | Esports Team">
-  <meta name="twitter:description" content="Site officiel de IRRIDIANT.">
+  <meta name="twitter:description" content="IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.">
   <meta name="twitter:image" content="assets/b-logo-transparent.png">
   <meta name="twitter:image:alt" content="Symbole IRRIDIANT">
 
@@ -84,6 +84,48 @@
     .language-select:focus-visible {
       border-color: #718DB5;
     }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #F0F6FC;
+      font-size: clamp(42px, 8vw, 88px);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 26px 0 0;
+      color: #8B949E;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        height: 64px;
+        padding: 0 5%;
+      }
+
+      .hero {
+        min-height: calc(100vh - 64px);
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -94,5 +136,12 @@
       <option value="en/">English</option>
     </select>
   </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Team E-Sport<br>IRRIDIANT</h1>
+      <p>IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.</p>
+    </section>
+  </main>
 </body>
 </html>
