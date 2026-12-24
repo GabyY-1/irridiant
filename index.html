@@ -29,6 +29,7 @@
   <meta name="twitter:image" content="assets/b-logo-transparent.png">
   <style>
     * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
     body {
       margin: 0; min-height: 100vh; background: #0D1117;
       color: #F0F6FC; font-family: Arial, Helvetica, sans-serif;
@@ -53,10 +54,12 @@
     .language-switch:hover, .language-switch:focus-visible {
       border-color: #718DB5; background: #212936; outline: none;
     }
-    main { max-width: 1100px; margin: 0 auto; padding: 0 7%; }
+    main { width: 100%; margin: 0; padding: 0; }
     .hero {
       min-height: 410px; display: flex; align-items: center;
-      justify-content: space-between; gap: 48px; padding: 64px 0 100px;
+      justify-content: space-between; gap: 48px;
+      padding: 64px max(7%, calc((100vw - 1100px) / 2)) 90px;
+      background: #121b27;
     }
     .hero-content { flex: 1; text-align: left; }
     .hero h1 {
@@ -67,50 +70,53 @@
       display: block; flex: 0 1 350px; width: min(34vw, 350px);
       height: auto; object-fit: contain;
     }
-    .categories { max-width: 760px; margin: 0 auto; padding: 0 0 30px; }
-    .category { margin: 0 0 88px; }
+    .categories { width: 100%; margin: 0; padding: 0; }
+    .category {
+      width: 100%; margin: 0;
+      padding: 62px max(7%, calc((100vw - 760px) / 2));
+    }
+    .category:nth-child(1) { background: #192330; }
+    .category:nth-child(2) { background: #202d3d; }
+    .category:nth-child(3) { background: #151e29; }
     .category h2 {
       margin: 0 0 22px; color: #F0F6FC;
       font-size: clamp(18px, 2vw, 22px); letter-spacing: .02em;
     }
     .category p, .category li {
-      color: #AAB3BE; font-size: 15px; line-height: 1.9;
+      color: #B6C0CC; font-size: 15px; line-height: 1.9;
     }
     .category p { margin: 0; }
-    .category ul {
-      margin: 0; padding: 0; list-style: none;
-    }
+    .category ul { margin: 0; padding: 0; list-style: none; }
     .category li { margin: 5px 0; }
     .closing {
-      margin-top: 5px; padding: 65px 0 90px;
-      text-align: center;
+      margin: 0; padding: 72px 7% 84px;
+      text-align: center; background: #0D141D;
     }
     .closing h2 {
       margin: 0 0 16px; color: #F0F6FC;
       font-size: clamp(25px, 4vw, 34px); letter-spacing: .12em;
     }
     .closing p {
-      margin: 0; color: #8B949E; font-size: 14px;
+      margin: 0; color: #9AA8B8; font-size: 14px;
       font-style: italic; letter-spacing: .04em;
     }
     @media (max-width: 700px) {
       .navbar { height: 64px; padding: 0 5%; }
-      main { padding: 0 7%; }
       .hero {
         min-height: 0; flex-direction: column-reverse;
-        justify-content: center; gap: 26px; padding: 58px 0 90px;
+        justify-content: center; gap: 26px; padding: 58px 7% 72px;
       }
       .hero-content { width: 100%; }
       .hero h1 { letter-spacing: -1.5px; }
       .hero-logo { flex: 0 1 auto; width: min(58vw, 230px); }
-      .category { margin-bottom: 70px; }
+      .category { padding: 48px 7%; }
       .category h2 { margin-bottom: 17px; }
-      .closing { padding: 50px 0 70px; }
+      .closing { padding: 56px 7% 66px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
-</style>
+  </style>
 </head>
 <body>
   <nav class="navbar" aria-label="Navigation principale">
