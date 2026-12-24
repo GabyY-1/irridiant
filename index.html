@@ -87,32 +87,46 @@
 
     .hero {
       min-height: calc(100vh - 72px);
+      max-width: 1400px;
+      margin: 0 auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 80px 24px;
-      text-align: center;
+      justify-content: space-between;
+      gap: 64px;
+      padding: 80px 8%;
+    }
+
+    .hero-content {
+      flex: 1;
+      text-align: left;
     }
 
     .hero h1 {
       margin: 0;
       color: #F0F6FC;
-      font-size: clamp(42px, 8vw, 88px);
+      font-size: clamp(42px, 6vw, 76px);
       font-weight: 800;
       letter-spacing: -3px;
       line-height: 1.05;
     }
 
     .hero p {
-      max-width: 720px;
+      max-width: 620px;
       margin: 26px 0 0;
       color: #8B949E;
       font-size: clamp(15px, 2vw, 18px);
       line-height: 1.8;
     }
 
-    @media (max-width: 600px) {
+    .hero-logo {
+      display: block;
+      flex: 0 1 420px;
+      width: min(38vw, 420px);
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 700px) {
       .navbar {
         height: 64px;
         padding: 0 5%;
@@ -120,10 +134,23 @@
 
       .hero {
         min-height: calc(100vh - 64px);
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 36px;
+        padding: 64px 8%;
+      }
+
+      .hero-content {
+        width: 100%;
       }
 
       .hero h1 {
         letter-spacing: -1.5px;
+      }
+
+      .hero-logo {
+        flex: 0 1 auto;
+        width: min(62vw, 260px);
       }
     }
   </style>
@@ -139,8 +166,11 @@
 
   <main>
     <section class="hero">
-      <h1>Team E-Sport<br>IRRIDIANT</h1>
-      <p>IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.</p>
+      <div class="hero-content">
+        <h1>Team E-Sport<br>IRRIDIANT</h1>
+        <p>IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.</p>
+      </div>
+      <img class="hero-logo" src="assets/b-logo-transparent.png" alt="Symbole IRRIDIANT">
     </section>
   </main>
 </body>
