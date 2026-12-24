@@ -40,6 +40,10 @@
     .member-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 17px 2px 0; }
     .member-name { margin: 0; color: #F0F6FC; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
     .member-role { color: #999; font-size: 10px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
+    .creator-socials { display: flex; align-items: center; gap: 13px; padding: 14px 2px 0; }
+    .creator-socials a { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; opacity: .78; transition: opacity 180ms ease, transform 180ms ease; }
+    .creator-socials a:hover, .creator-socials a:focus-visible { opacity: 1; transform: translateY(-2px); outline: none; }
+    .creator-socials img { display: block; width: 21px; height: 21px; object-fit: contain; }
     .member-card:hover .member-photo, .member-card:focus-visible .member-photo { border-color: #888; filter: brightness(1.12); }
     .member-card:focus-visible { outline: 1px solid #BDBDBD; outline-offset: 7px; }
     .member-card.is-flying { animation: player-flight 850ms cubic-bezier(.2,.8,.2,1); }
@@ -80,7 +84,21 @@
   </nav>
   <main>
     <header class="page-heading"><h1>Creators</h1></header>
-    <section class="members-section" aria-label="Creators" style="min-height: 560px;"></section>
+    <section class="members-section" aria-label="Creators">
+      <div class="members-grid">
+        <article class="member-card">
+          <div class="member-photo"><img src="../assets/members/sombre.webp" alt="Sombre0_o"></div>
+          <div class="member-info">
+            <h2 class="member-name">Sombre0_o</h2>
+            <span class="member-role">CREATOR</span>
+          </div>
+          <div class="creator-socials">
+            <a href="https://www.twitch.tv/sombre0_o" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o on Twitch"><img src="../assets/twitch-white.svg" alt="Twitch"></a>
+            <a href="https://www.youtube.com/@SombreS.A.R" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o on YouTube"><img src="../assets/ytb-white.svg" alt="YouTube"></a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
   <script>
     document.querySelectorAll(".member-card").forEach((card) => {
