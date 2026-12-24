@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>IRRIDIANT | Esports Team</title>
-  <meta name="description" content="IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.">
+  <meta name="description" content="Site officiel de l'équipe e-sport IRRIDIANT sur Super Animal Royale.">
   <meta name="application-name" content="IRRIDIANT">
   <meta name="author" content="IRRIDIANT">
   <meta name="publisher" content="IRRIDIANT">
@@ -16,31 +15,20 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0D1117">
   <meta name="color-scheme" content="dark">
-
   <link rel="icon" type="image/png" href="assets/b-logo-transparent.png">
   <link rel="apple-touch-icon" href="assets/b-logo-transparent.png">
-  <link rel="shortcut icon" href="assets/b-logo-transparent.png">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IRRIDIANT">
   <meta property="og:title" content="IRRIDIANT | Esports Team">
-  <meta property="og:description" content="IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.">
+  <meta property="og:description" content="Site officiel de l'équipe e-sport IRRIDIANT.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image" content="assets/b-logo-transparent.png">
-  <meta property="og:image:alt" content="Symbole IRRIDIANT">
-  <meta property="og:image:type" content="image/png">
-
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="IRRIDIANT | Esports Team">
-  <meta name="twitter:description" content="IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.">
+  <meta name="twitter:description" content="Site officiel de l'équipe e-sport IRRIDIANT.">
   <meta name="twitter:image" content="assets/b-logo-transparent.png">
-  <meta name="twitter:image:alt" content="Symbole IRRIDIANT">
-
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -48,134 +36,119 @@
       color: #F0F6FC;
       font-family: Arial, Helvetica, sans-serif;
     }
-
     .navbar {
-      width: 100%;
-      height: 72px;
-      padding: 0 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #30363D;
-      background: #0D1117;
+      width: 100%; height: 72px; padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #30363D; background: #0D1117;
     }
-
     .brand {
-      color: #F0F6FC;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: 1.4px;
-      text-decoration: none;
+      color: #F0F6FC; font-size: 19px; font-weight: 750;
+      letter-spacing: 1.4px; text-decoration: none;
     }
-
     .language-switch {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 42px;
-      height: 38px;
-      padding: 0 10px;
-      border: 1px solid #30363D;
-      border-radius: 6px;
-      background: #161B22;
-      color: #F0F6FC;
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      transition: background 160ms ease, border-color 160ms ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 42px; height: 38px; padding: 0 10px;
+      border: 1px solid #30363D; border-radius: 6px;
+      background: #161B22; color: #F0F6FC;
+      font-size: 12px; font-weight: 750; letter-spacing: .04em;
+      text-decoration: none; transition: background 160ms ease, border-color 160ms ease;
     }
-
-    .language-switch:hover,
-    .language-switch:focus-visible {
-      border-color: #718DB5;
-      background: #212936;
-      outline: none;
+    .language-switch:hover, .language-switch:focus-visible {
+      border-color: #718DB5; background: #212936; outline: none;
     }
-
+    main { max-width: 1200px; margin: 0 auto; padding: 0 7%; }
     .hero {
-      min-height: calc(100vh - 72px);
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 64px;
-      padding: 80px 8%;
+      min-height: 410px; display: flex; align-items: center;
+      justify-content: space-between; gap: 48px; padding: 64px 0;
     }
-
-    .hero-content {
-      flex: 1;
-      text-align: left;
-    }
-
+    .hero-content { flex: 1; text-align: left; }
     .hero h1 {
-      margin: 0;
-      color: #F0F6FC;
-      font-size: clamp(42px, 6vw, 76px);
-      font-weight: 800;
-      letter-spacing: -3px;
-      line-height: 1.05;
+      margin: 0; color: #F0F6FC; font-size: clamp(42px, 6vw, 76px);
+      font-weight: 800; letter-spacing: -3px; line-height: 1.05;
     }
-
-    .hero p {
-      max-width: 620px;
-      margin: 26px 0 0;
-      color: #8B949E;
-      font-size: clamp(15px, 2vw, 18px);
-      line-height: 1.8;
-    }
-
     .hero-logo {
-      display: block;
-      flex: 0 1 420px;
-      width: min(38vw, 420px);
-      height: auto;
-      object-fit: contain;
+      display: block; flex: 0 1 350px; width: min(34vw, 350px);
+      height: auto; object-fit: contain;
     }
-
+    .categories {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      padding: 10px 0 70px;
+    }
+    .category {
+      padding: 30px; border: 1px solid #30363D;
+      border-radius: 8px; background: #161B22;
+    }
+    .category h2 {
+      margin: 0 0 18px; color: #F0F6FC;
+      font-size: clamp(18px, 2vw, 22px); letter-spacing: .02em;
+    }
+    .category p, .category li {
+      color: #AAB3BE; font-size: 15px; line-height: 1.8;
+    }
+    .category p { margin: 0; }
+    .category ul { margin: 0; padding-left: 20px; }
+    .values { grid-column: 1 / -1; }
+    .closing {
+      padding: 46px 0 58px; border-top: 1px solid #30363D;
+      text-align: center;
+    }
+    .closing h2 {
+      margin: 0 0 12px; color: #F0F6FC;
+      font-size: clamp(25px, 4vw, 34px); letter-spacing: .12em;
+    }
+    .closing p {
+      margin: 0; color: #8B949E; font-size: 14px;
+      font-style: italic; letter-spacing: .04em;
+    }
     @media (max-width: 700px) {
-      .navbar {
-        height: 64px;
-        padding: 0 5%;
-      }
-
+      .navbar { height: 64px; padding: 0 5%; }
+      main { padding: 0 6%; }
       .hero {
-        min-height: calc(100vh - 64px);
-        flex-direction: column-reverse;
-        justify-content: center;
-        gap: 36px;
-        padding: 64px 8%;
+        min-height: 0; flex-direction: column-reverse;
+        justify-content: center; gap: 26px; padding: 58px 0 46px;
       }
-
-      .hero-content {
-        width: 100%;
-      }
-
-      .hero h1 {
-        letter-spacing: -1.5px;
-      }
-
-      .hero-logo {
-        flex: 0 1 auto;
-        width: min(62vw, 260px);
-      }
+      .hero-content { width: 100%; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .hero-logo { flex: 0 1 auto; width: min(58vw, 230px); }
+      .categories { grid-template-columns: 1fr; gap: 14px; padding-bottom: 48px; }
+      .category { padding: 24px; }
+      .values { grid-column: auto; }
+      .closing { padding: 38px 0 46px; }
     }
-  </style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+</style>
 </head>
 <body>
   <nav class="navbar" aria-label="Navigation principale">
     <a class="brand" href="./">IRRIDIANT</a>
     <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
   </nav>
-
   <main>
     <section class="hero">
       <div class="hero-content">
         <h1>Team E-Sport<br>IRRIDIANT</h1>
-        <p>IRRIDIANT est une team e-sport compétente autour du jeu Super Animal Royale. Ils organisent aussi des tournois compétitifs et des scrims réguliers.</p>
       </div>
       <img class="hero-logo" src="assets/b-logo-transparent.png" alt="Symbole IRRIDIANT">
+    </section>
+    <section class="categories" aria-label="Présentation de l'équipe">
+      <article class="category">
+        <h2>À PROPOS</h2>
+        <p>IRRIDIANT est une équipe compétitive sur Super Animal Royale, fondée sur l’esprit d’équipe, l’engagement et l’ambition. Notre objectif est de construire une équipe forte et unie, où chaque joueur contribue à notre réputation et à notre évolution.</p>
+      </article>
+      <article class="category">
+        <h2>CONDITIONS DE RECRUTEMENT</h2>
+        <ul><li>Niveau 600 minimum.</li><li>Être actif.</li><li>Porter le tag [IR] dans son pseudo.</li></ul>
+      </article>
+      <article class="category values">
+        <h2>NOS VALEURS</h2>
+        <p>Respect. Loyauté. Activité. Esprit d’équipe. Régularité.</p>
+      </article>
+    </section>
+    <section class="closing">
+      <h2>IRRIDIANT</h2>
+      <p>Une équipe. Une identité. Un héritage.</p>
     </section>
   </main>
 </body>
