@@ -29,13 +29,13 @@
     .page-heading { padding: 76px 7% 48px; text-align: center; background: #171717; }
     .page-heading h1 { margin: 0; color: #F0F6FC; font-size: clamp(38px, 5vw, 58px); letter-spacing: -1.8px; line-height: 1.05; }
     .members-section { min-height: 560px; padding: 54px 7% 100px; background: #1D1D1D; }
-    .members-grid { width: min(100%, 1120px); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 280px)); justify-content: center; gap: 34px; }
+    .members-grid { width: min(100%, 1440px); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-content: center; gap: 34px; }
     .member-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transform-origin: center bottom; -webkit-tap-highlight-color: transparent; }
     .member-photo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #454545 0%, #303030 48%, #202020 100%); border: 1px solid #454545; transition: filter 220ms ease, border-color 220ms ease; }
     .member-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.32)); }
     .photo-placeholder { position: relative; color: #AFAFAF; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
     .member-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 17px 2px 0; }
-    .member-name { margin: 0; color: #F0F6FC; font-size: 21px; font-weight: 800; letter-spacing: .04em; }
+    .member-name { margin: 0; color: #F0F6FC; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
     .member-role { color: #999; font-size: 10px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
     .member-card:hover .member-photo, .member-card:focus-visible .member-photo { border-color: #888; filter: brightness(1.12); }
     .member-card:focus-visible { outline: 1px solid #BDBDBD; outline-offset: 7px; }
@@ -54,7 +54,7 @@
       .member-name { font-size: 16px; }
       .member-role { font-size: 8px; letter-spacing: .1em; }
     }
-    @media (max-width: 420px) {
+    @media (max-width: 1050px) { .members-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n    @media (max-width: 700px) { .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n    @media (max-width: 420px) {
       .brand { font-size: 15px; }
       .nav-links { gap: 10px; }
       .nav-links a { font-size: 10px; }
