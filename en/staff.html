@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff | IRRIDIANT</title>
+  <meta name="description" content="Meet the staff of the IRRIDIANT esports team.">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="../assets/b-logo-transparent.png">
+  <style>
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; min-height: 100vh; background: #0D1117; color: #F0F6FC; font-family: Arial, Helvetica, sans-serif; }
+    .navbar { position: sticky; top: 0; z-index: 100; width: 100%; height: 72px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #30363D; background: #0D1117; }
+    .brand { color: #F0F6FC; font-size: 19px; font-weight: 750; letter-spacing: 1.4px; text-decoration: none; }
+    .nav-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 30px; height: 100%; }
+    .nav-links a { position: relative; display: inline-flex; align-items: center; height: 38px; color: #BDBDBD; font-size: 13px; font-weight: 600; text-decoration: none; transition: color 180ms ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #F0F6FC; transform: scaleX(0); transform-origin: left; transition: transform 260ms ease; }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links a[aria-current="page"] { color: #F0F6FC; outline: none; }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .discord-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 14px; background: #F0F0F0; color: #171717; border: 1px solid #F0F0F0; border-radius: 5px; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 180ms ease, transform 180ms ease; }
+    .discord-button:hover, .discord-button:focus-visible { background: #D8D8D8; transform: translateY(-2px); outline: none; }
+    .discord-button img { display: block; width: 18px; height: 18px; object-fit: contain; }
+    .language-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 38px; padding: 0 10px; border: 1px solid #30363D; border-radius: 6px; background: #161B22; color: #F0F6FC; font-size: 12px; font-weight: 750; letter-spacing: .04em; text-decoration: none; }
+    .language-switch:hover, .language-switch:focus-visible { border-color: #888; background: #292929; outline: none; }
+    main { min-height: calc(100vh - 72px); }
+    .page-heading { padding: 76px 7% 48px; text-align: center; background: #171717; }
+    .page-heading h1 { margin: 0; color: #F0F6FC; font-size: clamp(38px, 5vw, 58px); letter-spacing: -1.8px; line-height: 1.05; }
+    .members-section { min-height: 560px; padding: 54px 7% 100px; background: #1D1D1D; }
+    .members-grid { width: min(100%, 1440px); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-content: center; gap: 34px; }
+    .member-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transform-origin: center bottom; -webkit-tap-highlight-color: transparent; }
+    .member-photo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #454545 0%, #303030 48%, #202020 100%); border: 1px solid #454545; transition: filter 220ms ease, border-color 220ms ease; }
+    .member-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.32)); }
+    .member-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }\n    .photo-placeholder { position: relative; color: #AFAFAF; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .member-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 17px 2px 0; }
+    .member-name { margin: 0; color: #F0F6FC; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
+    .member-role { color: #999; font-size: 10px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
+    .member-card:hover .member-photo, .member-card:focus-visible .member-photo { border-color: #888; filter: brightness(1.12); }
+    .member-card:focus-visible { outline: 1px solid #BDBDBD; outline-offset: 7px; }
+    .member-card.is-flying { animation: player-flight 850ms cubic-bezier(.2,.8,.2,1); }
+    @keyframes player-flight { 0% { transform: translateY(0) scale(1); opacity: 1; } 38% { transform: translateY(-75px) scale(1.035); opacity: .88; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    @media (max-width: 700px) {
+      .navbar { height: 64px; padding: 0 5%; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 11px; }
+      .nav-actions { gap: 8px; }
+      .discord-button { gap: 6px; padding: 8px 9px; font-size: 10px; }
+      .discord-button img { width: 16px; height: 16px; }
+      .page-heading { padding: 62px 7% 38px; }
+      .members-section { padding: 38px 7% 72px; }
+      .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+      .member-name { font-size: 16px; }
+      .member-role { font-size: 8px; letter-spacing: .1em; }
+    }
+    @media (max-width: 1050px) { .members-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n    @media (max-width: 700px) { .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n    @media (max-width: 420px) {
+      .brand { font-size: 15px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 10px; }
+      .discord-button span { display: none; }
+      .discord-button { padding: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } .member-card.is-flying { animation: none; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="../">IRRIDIANT</a>
+    <div class="nav-links"><a href="../">Home</a><a href="members.html">Members</a><a href="staff.html" aria-current="page">Staff</a></div>
+    <div class="nav-actions">
+      <a class="discord-button" href="https://discord.gg/h9pw6yvYAj" target="_blank" rel="noopener noreferrer"><img src="assets/discord-sombre.svg" alt="" aria-hidden="true"><span>Join the Discord server</span></a>
+      <a class="language-switch" href="../staff.html" lang="fr" aria-label="Passer en français">FR</a>
+    </div>
+  </nav>
+  <main>
+    <header class="page-heading"><h1>Staff</h1></header>
+    <section class="members-section" aria-label="Team staff">
+      <div class="members-grid"></div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll(".member-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (card.classList.contains("is-flying")) return;
+        card.classList.add("is-flying");
+        card.addEventListener("animationend", () => card.classList.remove("is-flying"), { once: true });
+      });
+    });
+  </script>
+</body>
+</html>
