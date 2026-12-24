@@ -33,7 +33,7 @@
     .member-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transform-origin: center bottom; -webkit-tap-highlight-color: transparent; }
     .member-photo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #454545 0%, #303030 48%, #202020 100%); border: 1px solid #454545; transition: filter 220ms ease, border-color 220ms ease; }
     .member-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.32)); }
-    .photo-placeholder { position: relative; color: #AFAFAF; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .member-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }\n    .photo-placeholder { position: relative; color: #AFAFAF; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
     .member-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 17px 2px 0; }
     .member-name { margin: 0; color: #F0F6FC; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
     .member-role { color: #999; font-size: 10px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
@@ -78,8 +78,8 @@
     <section class="members-section" aria-label="Team members">
       <div class="members-grid">
         <button class="member-card" type="button" aria-label="Example player presentation animation">
-          <span class="member-photo"><span class="photo-placeholder">Player photo</span></span>
-          <span class="member-info"><span class="member-name">PLAYER</span><span class="member-role">MEMBER</span></span>
+          <span class="member-photo"><img src="../assets/members/fantome.webp" alt="Photo of VNN"></span>
+          <span class="member-info"><span class="member-name">VNN</span><span class="member-role">MEMBER</span></span>
         </button>
         <button class="member-card" type="button" aria-label="Example player presentation animation">
           <span class="member-photo"><span class="photo-placeholder">Player photo</span></span>
