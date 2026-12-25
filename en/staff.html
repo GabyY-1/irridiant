@@ -67,6 +67,14 @@
       .discord-button { padding: 8px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } .member-card.is-flying { animation: none; } }
+  
+    .page-note {
+      width: min(100% - 14%, 1440px); margin: 0 auto;
+      padding: 28px 0 0; color: #AFAFAF; text-align: center;
+      font-size: 14px; line-height: 1.8;
+    }
+    .page-note strong { color: #F0F6FC; font-weight: 700; }
+    @media (max-width: 700px) { .page-note { font-size: 12px; } }
   </style>
 </head>
 <body>
@@ -137,6 +145,7 @@
         </div>
       </section>
     </section>
+      <p class="page-note">Here's the server's not-so-secure security team.</p>
   </main>
   <script>
     document.querySelectorAll(".member-card").forEach((card) => {
