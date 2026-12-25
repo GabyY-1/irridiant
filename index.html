@@ -161,40 +161,6 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
   
-    /* Secret IRRIDIANT animation */
-    .secret-show {
-      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
-      overflow: hidden; background: radial-gradient(ellipse at center, #303030 0%, #111 48%, #050505 100%);
-      opacity: 0; animation: secret-appear .65s ease forwards; cursor: pointer;
-    }
-    .secret-show::before, .secret-show::after {
-      content: ""; position: absolute; inset: -50%; pointer-events: none;
-      background: repeating-conic-gradient(from 0deg, transparent 0deg 8deg, rgba(255,255,255,.075) 8.3deg 8.7deg, transparent 9deg 16deg);
-      animation: secret-rays 22s linear infinite;
-    }
-    .secret-show::after { opacity: .35; transform: rotate(12deg); animation-direction: reverse; animation-duration: 30s; }
-    .secret-logo-wrap { position: relative; z-index: 3; display: grid; justify-items: center; gap: 20px; animation: secret-logo-enter 1.1s cubic-bezier(.16,1,.3,1) both; }
-    .secret-logo { width: min(58vw, 430px); max-height: 58vh; object-fit: contain; filter: drop-shadow(0 0 24px rgba(255,255,255,.55)); animation: secret-logo-pulse 2.2s ease-in-out infinite; }
-    .secret-wordmark { color: #fff; font-size: clamp(24px, 5vw, 48px); font-weight: 900; letter-spacing: .24em; text-shadow: 0 0 24px rgba(255,255,255,.6); }
-    .secret-close { position: absolute; z-index: 5; bottom: 28px; left: 0; right: 0; color: #aaa; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .secret-flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; animation: secret-flash .9s ease-out .25s; }
-    .secret-rocket { position: absolute; z-index: 2; bottom: -90px; width: 5px; height: 44px; border-radius: 5px; background: linear-gradient(#fff, #aaa 65%, transparent); box-shadow: 0 0 12px #fff; transform: rotate(35deg); animation: secret-rocket-flight var(--flight, 2.4s) ease-out var(--delay, 0s) forwards; }
-    .secret-rocket::before { content: ""; position: absolute; top: -13px; left: -5px; width: 15px; height: 17px; border-radius: 60% 60% 35% 35%; background: #eee; box-shadow: 0 0 12px #fff; }
-    .secret-rocket::after { content: ""; position: absolute; bottom: -22px; left: 1px; width: 3px; height: 25px; background: linear-gradient(#fff, transparent); filter: blur(2px); }
-    .secret-burst { position: absolute; z-index: 2; width: 8px; height: 8px; border-radius: 50%; animation: secret-burst-glow 1.5s ease-out forwards; }
-    .secret-spark { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 9px #fff; transform: translate(-50%,-50%); animation: secret-spark 1.15s ease-out var(--spark-delay, 0s) forwards; }
-    @keyframes secret-appear { to { opacity: 1; } }
-    @keyframes secret-rays { to { transform: rotate(360deg); } }
-    @keyframes secret-logo-enter { from { opacity: 0; transform: scale(.15) rotate(-22deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-    @keyframes secret-logo-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.055); } }
-    @keyframes secret-flash { 0% { opacity: .9; } 100% { opacity: 0; } }
-    @keyframes secret-rocket-flight { 0% { transform: translate(0,0) rotate(35deg); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--travel-x), -120vh) rotate(35deg); opacity: 0; } }
-    @keyframes secret-burst-glow { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.8); opacity: 1; } 100% { box-shadow: 0 0 0 55px rgba(255,255,255,0); opacity: 0; } }
-    @keyframes secret-spark { 0% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--spark-x),var(--spark-y)) scale(.15); } }
-    @media (prefers-reduced-motion: reduce) {
-      .secret-show::before, .secret-show::after, .secret-logo, .secret-logo-wrap, .secret-rocket, .secret-burst, .secret-spark { animation-duration: .01ms !important; }
-    }
-
   </style>
 </head>
 <body>
@@ -234,83 +200,7 @@
     </section>
   </main>
 
-  <script>
-    (() => {
-      const brand = document.querySelector(".hero-logo");
-      if (!brand) return;
-      brand.style.cursor = "pointer";
-      brand.setAttribute("tabindex", "0");
-      brand.setAttribute("role", "button");
-      brand.setAttribute("aria-label", "IRRIDIANT secret animation");
-      let clicks = 0;
-      let resetTimer;
-      const path = window.location.pathname;
-      const isHome = path.endsWith("/") || path.endsWith("/index.html");
-      if (!isHome) return;
 
-      function launchSecret() {
-        const overlay = document.createElement("div");
-        overlay.className = "secret-show";
-        overlay.setAttribute("role", "dialog");
-        overlay.setAttribute("aria-label", "IRRIDIANT secret animation");
-        overlay.innerHTML = `
-          <div class="secret-flash"></div>
-          <div class="secret-logo-wrap">
-            <img class="secret-logo" src="assets/b-logo-transparent.png" alt="IRRIDIANT">
-            <div class="secret-wordmark">IRRIDIANT</div>
-          </div>
-          <div class="secret-close">Clique n'importe où ou appuie sur Échap pour fermer</div>
-        `;
-        document.body.appendChild(overlay);
-        for (let i = 0; i < 13; i++) {
-          const rocket = document.createElement("span");
-          rocket.className = "secret-rocket";
-          rocket.style.left = (5 + Math.random() * 90) + "%";
-          rocket.style.setProperty("--travel-x", (Math.random() * 240 - 120) + "px");
-          rocket.style.setProperty("--delay", (Math.random() * 1.7) + "s");
-          rocket.style.setProperty("--flight", (1.8 + Math.random() * 1.4) + "s");
-          overlay.appendChild(rocket);
-        }
-        for (let i = 0; i < 11; i++) {
-          const burst = document.createElement("span");
-          burst.className = "secret-burst";
-          burst.style.left = (8 + Math.random() * 84) + "%";
-          burst.style.top = (8 + Math.random() * 72) + "%";
-          burst.style.animationDelay = (Math.random() * 1.8) + "s";
-          for (let j = 0; j < 18; j++) {
-            const spark = document.createElement("i");
-            const angle = Math.PI * 2 * j / 18;
-            const distance = 35 + Math.random() * 85;
-            spark.className = "secret-spark";
-            spark.style.setProperty("--spark-x", Math.cos(angle) * distance + "px");
-            spark.style.setProperty("--spark-y", Math.sin(angle) * distance + "px");
-            spark.style.setProperty("--spark-delay", (Math.random() * .12) + "s");
-            burst.appendChild(spark);
-          }
-          overlay.appendChild(burst);
-        }
-        const close = () => {
-          overlay.remove();
-          document.removeEventListener("keydown", onKey);
-        };
-        const onKey = (event) => { if (event.key === "Escape") close(); };
-        overlay.addEventListener("click", close);
-        document.addEventListener("keydown", onKey);
-      }
-
-      brand.addEventListener("click", (event) => {
-        event.preventDefault();
-        clicks++;
-        clearTimeout(resetTimer);
-        if (clicks >= 5) {
-          clicks = 0;
-          launchSecret();
-        } else {
-          resetTimer = setTimeout(() => { clicks = 0; }, 1800);
-        }
-      });
-    })();
-  </script>
 
 </body>
 </html>
