@@ -161,6 +161,38 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
   
+  
+    .nav-toggle, .mobile-navigation { display: none; }
+    @media (max-width: 700px) {
+      .navbar { position: sticky; }
+      .navbar > .nav-links, .navbar > .nav-actions { display: none !important; }
+      .nav-toggle {
+        display: flex; width: 42px; height: 42px; padding: 10px;
+        flex-direction: column; justify-content: center; gap: 5px;
+        border: 1px solid #30363D; border-radius: 6px;
+        background: #161B22; cursor: pointer;
+      }
+      .nav-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #F0F6FC; transition: transform 180ms ease, opacity 180ms ease; }
+      .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .mobile-navigation:not([hidden]) {
+        position: absolute; top: 100%; left: 0; right: 0; z-index: 110;
+        display: block; padding: 18px 5% 22px;
+        background: #0D1117; border-bottom: 1px solid #30363D;
+        box-shadow: 0 14px 24px rgba(0,0,0,.28);
+      }
+      .nav-mobile-actions { display: flex; align-items: center; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid #30363D; }
+      .nav-mobile-actions .discord-button { display: inline-flex; flex: 1; min-height: 40px; gap: 8px; padding: 9px 12px; font-size: 11px; }
+      .nav-mobile-actions .discord-button span { display: inline; }
+      .nav-mobile-actions .language-switch { flex: 0 0 44px; }
+      .nav-mobile-links { display: flex; flex-direction: column; gap: 0; padding-top: 9px; }
+      .nav-mobile-links a { display: block; position: static; height: auto; padding: 13px 8px; color: #BDBDBD; font-size: 14px; font-weight: 600; text-decoration: none; border-bottom: 1px solid #242A31; }
+      .nav-mobile-links a:last-child { border-bottom: 0; }
+      .nav-mobile-links a:hover, .nav-mobile-links a:focus-visible, .nav-mobile-links a[aria-current="page"] { color: #F0F6FC; background: #161B22; outline: none; }
+      .nav-mobile-links a::after { display: none !important; content: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { .nav-toggle span { transition: none; } }
   </style>
 </head>
 <body>
@@ -173,6 +205,20 @@
         <span>Rejoindre le serveur Discord</span>
       </a>
       <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+  
+    <button class="nav-toggle" type="button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="mobile-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-navigation" id="mobile-navigation" hidden>
+      <div class="nav-mobile-actions">
+      <a class="discord-button" href="https://discord.gg/h9pw6yvYAj" target="_blank" rel="noopener noreferrer">
+        <img src="assets/discord-sombre.svg" alt="" aria-hidden="true">
+        <span>Rejoindre le serveur Discord</span>
+      </a>
+      <a class="language-switch" href="en/" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+      <div class="nav-mobile-links"><a class="nav-home" href="./">Accueil</a><a class="nav-home" href="members.html">Membres</a><a class="nav-home" href="staff.html">Staff</a><a class="nav-home" href="creators.html">Créateurs</a></div>
     </div>
   </nav>
   <main>
@@ -202,5 +248,27 @@
 
 
 
+
+  <script>
+    (() => {
+      const button = document.querySelector(".nav-toggle");
+      const panel = document.querySelector("#mobile-navigation");
+      if (!button || !panel) return;
+      const closeMenu = () => {
+        button.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+        button.setAttribute("aria-label", "Ouvrir la navigation");
+      };
+      button.addEventListener("click", () => {
+        const opening = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(opening));
+        panel.hidden = !opening;
+        button.setAttribute("aria-label", opening ? "Fermer la navigation" : "Ouvrir la navigation");
+      });
+      panel.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", event => { if (event.key === "Escape") { closeMenu(); button.focus(); } });
+      document.addEventListener("click", event => { if (!button.contains(event.target) && !panel.contains(event.target)) closeMenu(); });
+    })();
+  </script>
 </body>
 </html>
