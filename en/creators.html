@@ -44,6 +44,9 @@
     .creator-socials a { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; opacity: .78; transition: opacity 180ms ease, transform 180ms ease; }
     .creator-socials a:hover, .creator-socials a:focus-visible { opacity: 1; transform: translateY(-2px); outline: none; }
     .creator-socials img { display: block; width: 21px; height: 21px; object-fit: contain; }
+    .creator-profile-link { display: block; color: inherit; text-decoration: none; }
+    .creator-profile-link:hover .member-photo, .creator-profile-link:focus-visible .member-photo { border-color: #888; filter: brightness(1.12); }
+    .creator-profile-link:focus-visible { outline: 1px solid #BDBDBD; outline-offset: 7px; }
     .member-card:hover .member-photo, .member-card:focus-visible .member-photo { border-color: #888; filter: brightness(1.12); }
     .member-card:focus-visible { outline: 1px solid #BDBDBD; outline-offset: 7px; }
     .member-card.is-flying { animation: player-flight 850ms cubic-bezier(.2,.8,.2,1); }
@@ -138,15 +141,13 @@
     <section class="members-section" aria-label="Creators">
       <div class="members-grid">
         <article class="member-card">
-          <div class="member-photo"><img src="../assets/members/sombre.webp" alt="Sombre0_o"></div>
-          <div class="member-info">
-            <h2 class="member-name">Sombre0_o</h2>
-            <span class="member-role">CREATOR</span>
-          </div>
-          <div class="creator-socials">
-            <a href="https://www.twitch.tv/sombre0_o" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o on Twitch"><img src="../assets/twitch-white.svg" alt="Twitch"></a>
-            <a href="https://www.youtube.com/@SombreS.A.R" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o on YouTube"><img src="../assets/ytb-white.svg" alt="YouTube"></a>
-          </div>
+          <a class="creator-profile-link" href="../createurs/en/sombre0-o.html" aria-label="View Sombre0_o's creator profile">
+            <div class="member-photo"><img src="../assets/members/sombre.webp" alt="Sombre0_o"></div>
+            <div class="member-info">
+              <h2 class="member-name">Sombre0_o</h2>
+              <span class="member-role">CREATOR</span>
+            </div>
+          </a>
         </article>
         <article class="member-card">
           <div class="member-photo"><img src="../assets/members/fantome.webp" alt="HaWk!"></div>
