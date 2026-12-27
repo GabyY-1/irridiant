@@ -40,6 +40,14 @@
     .member-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 17px 2px 0; }
     .member-name { margin: 0; color: #F0F6FC; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
     .member-role { color: #999; font-size: 10px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
+    .creator-links { display: flex; flex-direction: column; gap: 0; margin-top: 16px; border-top: 1px solid #454545; }
+    .creator-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 12px 2px; color: #BDBDBD; font-size: 13px; text-decoration: none; border-bottom: 1px solid #383838; transition: color 180ms ease, padding 180ms ease; }
+    .creator-link:hover, .creator-link:focus-visible { color: #F0F6FC; padding-left: 6px; outline: none; }
+    .creator-link span { min-width: 0; overflow-wrap: anywhere; }
+    .creator-link img { display: block; flex: 0 0 21px; width: 21px; height: 21px; object-fit: contain; }
+    .creator-member-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 11px 12px; border: 1px solid #454545; border-radius: 4px; color: #F0F6FC; font-size: 12px; font-weight: 700; text-decoration: none; transition: background 180ms ease, border-color 180ms ease; }
+    .creator-member-link:hover, .creator-member-link:focus-visible { background: #292929; border-color: #888; outline: none; }
+    .creator-member-link span { color: #AFAFAF; font-size: 15px; }
     .creator-socials { display: flex; align-items: center; gap: 13px; padding: 14px 2px 0; }
     .creator-socials a { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; opacity: .78; transition: opacity 180ms ease, transform 180ms ease; }
     .creator-socials a:hover, .creator-socials a:focus-visible { opacity: 1; transform: translateY(-2px); outline: none; }
@@ -137,16 +145,25 @@
     <header class="page-heading"><h1>Créateurs</h1></header>
     <section class="members-section" aria-label="Créateurs">
       <div class="members-grid">
-        <article class="member-card">
+        <article class="member-card creator-card">
           <div class="member-photo"><img src="assets/members/sombre.webp" alt="Sombre0_o"></div>
           <div class="member-info">
             <h2 class="member-name">Sombre0_o</h2>
             <span class="member-role">CRÉATEUR</span>
           </div>
-          <div class="creator-socials">
-            <a href="https://www.twitch.tv/sombre0_o" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o sur Twitch"><img src="assets/twitch-white.svg" alt="Twitch"></a>
-            <a href="https://www.youtube.com/@SombreS.A.R" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o sur YouTube"><img src="assets/ytb-white.svg" alt="YouTube"></a>
+          <div class="creator-links" aria-label="Chaînes de Sombre0_o">
+            <a class="creator-link" href="https://www.twitch.tv/sombre0_o" target="_blank" rel="noopener noreferrer">
+              <span>twitch.tv/sombre0_o</span>
+              <img src="assets/twitch-white.svg" alt="Twitch">
+            </a>
+            <a class="creator-link" href="https://www.youtube.com/@SombreS.A.R" target="_blank" rel="noopener noreferrer">
+              <span>youtube.com/@SombreS.A.R</span>
+              <img src="assets/ytb-white.svg" alt="YouTube">
+            </a>
           </div>
+          <a class="creator-member-link" href="membres/sombre0-o.html">
+            <span aria-hidden="true">↗</span> Voir la carte membre
+          </a>
         </article>
         <article class="member-card">
           <div class="member-photo"><img src="assets/members/fantome.webp" alt="HaWk!"></div>
@@ -197,7 +214,8 @@
   </main>
   <script>
     document.querySelectorAll(".member-card").forEach((card) => {
-      card.addEventListener("click", () => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
         if (card.classList.contains("is-flying")) return;
         card.classList.add("is-flying");
         card.addEventListener("animationend", () => card.classList.remove("is-flying"), { once: true });
