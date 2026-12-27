@@ -115,6 +115,10 @@
     (() => {
       const animal = document.querySelector(".easter-egg-trigger");
       let clicks = 0;
+      window.addEventListener("pageshow", () => {
+        clicks = 0;
+        if (animal) animal.classList.remove("egg-reveal");
+      });
       if (animal) {
         animal.addEventListener("click", () => {
           clicks += 1;
