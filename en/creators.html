@@ -148,6 +148,10 @@
               <span class="member-role">CREATOR</span>
             </div>
           </a>
+          <div class="creator-socials">
+            <a href="https://www.twitch.tv/sombre0_o" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o on Twitch"><img src="../assets/twitch-white.svg" alt="Twitch"></a>
+            <a href="https://www.youtube.com/@SombreS.A.R" target="_blank" rel="noopener noreferrer" aria-label="Sombre0_o on YouTube"><img src="../assets/ytb-white.svg" alt="YouTube"></a>
+          </div>
         </article>
         <article class="member-card">
           <div class="member-photo"><img src="../assets/members/fantome.webp" alt="HaWk!"></div>
@@ -198,7 +202,8 @@
   </main>
   <script>
     document.querySelectorAll(".member-card").forEach((card) => {
-      card.addEventListener("click", () => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
         if (card.classList.contains("is-flying")) return;
         card.classList.add("is-flying");
         card.addEventListener("animationend", () => card.classList.remove("is-flying"), { once: true });
