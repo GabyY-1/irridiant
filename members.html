@@ -35,8 +35,8 @@
     .member-photo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #454545 0%, #303030 48%, #202020 100%); border: 1px solid #454545; transition: filter 220ms ease, border-color 220ms ease; }
     .member-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.32)); }
     .member-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }\n    .photo-placeholder { position: relative; color: #AFAFAF; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
-    .member-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 17px 2px 0; }
-    .member-name { margin: 0; color: #F0F6FC; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
+    .member-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 17px 2px 0; min-width: 0; }
+    .member-name { margin: 0; color: #F0F6FC; font-size: clamp(10px, 1.2vw, 18px); font-weight: 800; letter-spacing: 0; white-space: nowrap; }\n    .member-name-wrap { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 3px; }\n    .member-secondary { color: #999; font-size: 12px; font-weight: 600; letter-spacing: .02em; line-height: 1.2; white-space: nowrap; }
     .member-role { color: #999; font-size: 10px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
     .member-card:hover .member-photo, .member-card:focus-visible .member-photo { border-color: #888; filter: brightness(1.12); }
     .member-card:focus-visible { outline: 1px solid #BDBDBD; outline-offset: 7px; }
@@ -129,78 +129,78 @@
     <header class="page-heading"><h1>Membres</h1></header>
     <section class="members-section" aria-label="Membres de l'équipe">
       <div class="members-grid">
-        <a class="member-card" href="vnn.html" aria-label="Voir le profil de VNN">
+        <a class="member-card" href="membres/vnn.html" aria-label="Voir le profil de VNN">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de VNN"></span>
           <span class="member-info"><span class="member-name">VNN</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="sombre0-o.html" aria-label="Voir [IR] Sombre0_o le profil">
+        <a class="member-card" href="membres/sombre0-o.html" aria-label="Voir [IR] Sombre0_o le profil">
           <span class="member-photo"><img src="assets/members/sombre.webp" alt="Photo de [IR] Sombre0_o"></span>
           <span class="member-info"><span class="member-name">[IR] Sombre0_o</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="1on3.html" aria-label="Voir 1on3 le profil">
+        <a class="member-card" href="membres/1on3.html" aria-label="Voir 1on3 le profil">
           <span class="member-photo"><img src="assets/members/lone.png" alt="Photo de 1on3"></span>
           <span class="member-info"><span class="member-name">1on3</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="madde.html" aria-label="Voir Madde le profil">
+        <a class="member-card" href="membres/madde.html" aria-label="Voir Madde le profil">
           <span class="member-photo"><img src="assets/members/madde.webp" alt="Photo de Madde"></span>
-          <span class="member-info"><span class="member-name">Madde <span class="member-role">/SHIDOU</span></span><span class="member-role">MEMBRE</span></span>
+          <span class="member-info"><span class="member-name-wrap"><span class="member-name">Madde</span><span class="member-secondary">/SHIDOU</span></span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="bunbun-ylc.html" aria-label="Voir bunbun_ylc le profil">
+        <a class="member-card" href="membres/bunbun-ylc.html" aria-label="Voir bunbun_ylc le profil">
           <span class="member-photo"><img src="assets/members/bunbun.webp" alt="Photo de bunbun_ylc"></span>
           <span class="member-info"><span class="member-name">bunbun_ylc</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="apple-pie.html" aria-label="Voir Apple pie le profil">
+        <a class="member-card" href="membres/apple-pie.html" aria-label="Voir Apple pie le profil">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de Apple pie"></span>
           <span class="member-info"><span class="member-name">Apple pie</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="baa.html" aria-label="Voir [IR]Bää le profil">
+        <a class="member-card" href="membres/baa.html" aria-label="Voir [IR]Bää le profil">
           <span class="member-photo"><img src="assets/members/baa.webp" alt="Photo de [IR]Bää"></span>
           <span class="member-info"><span class="member-name">[IR]Bää</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="love-you.html" aria-label="Voir Love you! le profil">
+        <a class="member-card" href="membres/love-you.html" aria-label="Voir Love you! le profil">
           <span class="member-photo"><img src="assets/members/love-you.png" alt="Photo de Love you!"></span>
           <span class="member-info"><span class="member-name">Love you!</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="poke-clem67-06844.html" aria-label="Voir poke_clem67_06844 le profil">
+        <a class="member-card" href="membres/poke-clem67-06844.html" aria-label="Voir poke_clem67_06844 le profil">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de poke_clem67_06844"></span>
           <span class="member-info"><span class="member-name">poke_clem67_06844</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="w-kitty-yt.html" aria-label="Voir W kitty/yt le profil">
+        <a class="member-card" href="membres/w-kitty-yt.html" aria-label="Voir W kitty/yt le profil">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de W kitty/yt"></span>
           <span class="member-info"><span class="member-name">W kitty/yt</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="dusty-nfg.html" aria-label="Voir Dusty_NFG le profil">
+        <a class="member-card" href="membres/dusty-nfg.html" aria-label="Voir Dusty_NFG le profil">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de Dusty_NFG"></span>
           <span class="member-info"><span class="member-name">Dusty_NFG</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="nez.html" aria-label="Voir nez le profil">
+        <a class="member-card" href="membres/nez.html" aria-label="Voir nez le profil">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de nez"></span>
           <span class="member-info"><span class="member-name">nez</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="beanpopsfr.html" aria-label="Voir BeanpopsFr le profil">
+        <a class="member-card" href="membres/beanpopsfr.html" aria-label="Voir BeanpopsFr le profil">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de BeanpopsFr"></span>
           <span class="member-info"><span class="member-name">BeanpopsFr</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="hawk.html" aria-label="Voir HaWk! le profil">
+        <a class="member-card" href="membres/hawk.html" aria-label="Voir HaWk! le profil">
           <span class="member-photo"><img src="assets/members/hawk.png" alt="Photo de HaWk!"></span>
           <span class="member-info"><span class="member-name">HaWk!</span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="oofs.html" aria-label="Voir oofs le profil">
+        <a class="member-card" href="membres/oofs.html" aria-label="Voir oofs le profil">
           <span class="member-photo"><img src="assets/members/oofs.png" alt="Photo de oofs"></span>
           <span class="member-info"><span class="member-name">oofs</span><span class="member-role">MEMBRE</span></span>
         </a>
-<a class="member-card" href="axylo.html" aria-label="Voir [IR]Axylo-the-Real[IR] le profil">
+<a class="member-card" href="membres/axylo.html" aria-label="Voir [IR]Axylo-the-Real[IR] le profil">
           <span class="member-photo"><img src="assets/members/Axylo.png" alt="Photo de [IR]Axylo-the-Real[IR]"></span>
-          <span class="member-info"><span class="member-name"><em>[IR]Axylo-the-Real[IR]</em></span><span class="member-role">MEMBRE</span></span>
+          <span class="member-info"><span class="member-name"><span>[IR]<em>Axylo-the-Real</em>[IR]</span></span><span class="member-role">MEMBRE</span></span>
         </a>
-        <a class="member-card" href="hellx.html" aria-label="Voir le profil de [IR] hellx">
+        <a class="member-card" href="membres/hellx.html" aria-label="Voir le profil de [IR] hellx">
           <span class="member-photo"><img src="assets/members/fantome.webp" alt="Photo de [IR] hellx"></span>
           <span class="member-info"><span class="member-name">[IR] hellx</span><span class="member-role">MEMBRE</span></span>
         </a>
         <div class="members-break" aria-hidden="true"></div>
-        <a class="member-card gaby-card" href="gabyy.html" aria-label="Voir le profil de gh0st_thegh0st">
-          <span class="member-photo"><img src="assets/members/gabyy.png" alt="Photo de gh0st_thegh0st"></span>
-          <span class="member-info"><span class="member-name">gh0st_thegh0st</span><span class="member-role">Mi-Membre</span></span>
+        <a class="member-card gaby-card" href="membres/gabyy.html" aria-label="Voir le profil de GabyY">
+          <span class="member-photo"><img src="assets/members/gabyy.png" alt="Photo de GabyY"></span>
+          <span class="member-info"><span class="member-name-wrap"><span class="member-name">GabyY</span><span class="member-secondary">/gh0st_thegh0st</span></span><span class="member-role">Mi-Membre</span></span>
         </a>
       </div>
     
