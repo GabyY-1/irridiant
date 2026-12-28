@@ -80,6 +80,13 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
+
+  <style>
+    .site-footer { width:100%; box-sizing:border-box; margin-top:64px; padding:24px 20px; border-top:1px solid #303030; color:#888; text-align:center; font-size:11px; letter-spacing:.08em; line-height:1.7; }
+    .site-footer strong { color:#c8c8c8; font-weight:700; }
+    @media (max-width:600px) { .site-footer { margin-top:44px; padding:22px 16px; } }
+  </style>
+
 </head>
 <body>
   <nav class="navbar" aria-label="Main navigation">
@@ -146,5 +153,10 @@
       document.addEventListener("click", event => { if (!button.contains(event.target) && !panel.contains(event.target)) closeMenu(); });
     })();
   </script>
+
+  <footer class="site-footer">
+    © 2026 <strong>IRRIDIANT E-SPORT</strong>. Tous droits réservés.
+  </footer>
+
 </body>
 </html>
