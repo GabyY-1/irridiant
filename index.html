@@ -196,9 +196,17 @@
   </style>
 
   <style>
-    .site-footer { width:100%; box-sizing:border-box; margin-top:64px; padding:24px 20px; border-top:1px solid #303030; color:#888; text-align:center; font-size:11px; letter-spacing:.08em; line-height:1.7; }
-    .site-footer strong { color:#c8c8c8; font-weight:700; }
-    @media (max-width:600px) { .site-footer { margin-top:44px; padding:22px 16px; } }
+    .site-footer {
+      width: 100%; box-sizing: border-box; margin-top: 64px; padding: 24px 6%;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      border-top: 1px solid #484848; color: #888; text-align: left;
+      font-size: 11px; letter-spacing: .08em; line-height: 1.7;
+    }
+    .site-footer strong { color: #c8c8c8; font-weight: 700; }
+    .footer-credit { color: #a8a8a8; white-space: nowrap; }
+    @media (max-width: 600px) {
+      .site-footer { margin-top: 44px; padding: 22px 16px; flex-wrap: wrap; }
+    }
   </style>
 
 </head>
@@ -279,7 +287,8 @@
   </script>
 
   <footer class="site-footer">
-    © 2026 <strong>IRRIDIANT E-SPORT</strong>. Tous droits réservés.
+    <span>© 2026 <strong>IRRIDIANT E-SPORT</strong>. Tous droits réservés.</span>
+    <span class="footer-credit">Site par <strong>SMLF Logiciel</strong></span>
   </footer>
 
 </body>
