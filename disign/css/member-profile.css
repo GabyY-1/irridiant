@@ -75,3 +75,10 @@
     @media (max-width: 600px) {
       .site-footer { margin-top: 44px; padding: 22px 16px; flex-wrap: wrap; }
     }
+
+.member-subtitle {
+  margin: 8px 0 0;
+  color: #999;
+  font-size: 14px;
+  font-weight: 600;
+}
